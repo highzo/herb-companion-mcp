@@ -1,0 +1,18 @@
+[project]
+name = "herb-companion-mcp"
+version = "1.0.0"
+description = "MCP server exposing the Herb Companion public herb knowledge base (1,817 herbs, 1,250 formulas, classical texts, AI consultation)."
+readme = "../README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+herb-companion-mcp = "server:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["server", "herb_api"]

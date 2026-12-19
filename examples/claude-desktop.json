@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "herb-companion": {
+      "command": "python3",
+      "args": ["/path/to/herb-companion-mcp/mcp-server/server.py"]
+    }
+  }
+}

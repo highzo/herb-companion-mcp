@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Local state / credentials — never commit
+*.db
+*.log
+*.tgz
+.workbuddy/
+.env
+*token*
+*secret*
+github_pat_*
+
+# OS
+.DS_Store
+Thumbs.db
