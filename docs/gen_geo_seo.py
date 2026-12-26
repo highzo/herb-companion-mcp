@@ -332,6 +332,19 @@ T = {
 },
 }
 
+AI_T = {
+"en": ("AI access endpoints (v1.2)", "Unified AI search and citation-ready answers for AI agents; standard OpenAPI 3.1 spec; developer entry page. All endpoints are public and read-only."),
+"zh-CN": ("AI 接入端点（v1.2）", "面向 AI 智能体的统一检索与带引用回答接口、标准 OpenAPI 3.1 描述、开发者入口页。全部公开只读。"),
+"zh-TW": ("AI 接入端點（v1.2）", "面向 AI 智慧體的統一檢索與帶引用回答介面、標準 OpenAPI 3.1 描述、開發者入口頁。全部公開唯讀。"),
+"ja": ("AI アクセスエンドポイント（v1.2）", "AI エージェント向けの統合検索と引用付き回答 API、標準 OpenAPI 3.1 仕様、開発者向けページ。すべて公開・読み取り専用です。"),
+"ko": ("AI 액세스 엔드포인트(v1.2)", "AI 에이전트를 위한 통합 검색 및 출처 인용 답변 API, 표준 OpenAPI 3.1 스펙, 개발자 페이지. 모두 공개·읽기 전용입니다."),
+"es": ("Endpoints de acceso para IA (v1.2)", "Búsqueda unificada y respuestas con citas para agentes de IA; especificación OpenAPI 3.1; página para desarrolladores. Todos públicos y de solo lectura."),
+"fr": ("Points d'accès IA (v1.2)", "Recherche unifiée et réponses avec citations pour agents IA ; spécification OpenAPI 3.1 ; page développeurs. Tous publics et en lecture seule."),
+"de": ("KI-Zugriffsendpunkte (v1.2)", "Einheitliche Suche und Antworten mit Quellenangaben für KI-Agenten; OpenAPI-3.1-Spezifikation; Entwicklerseite. Alle öffentlich und schreibgeschützt."),
+"ru": ("Точки доступа для ИИ (v1.2)", "Единый поиск и ответы со ссылками на источники для ИИ-агентов; спецификация OpenAPI 3.1; страница для разработчиков. Все открытые, только для чтения."),
+"ar": ("نقاط وصول الذكاء الاصطناعي (v1.2)", "بحث موحّد وإجابات مع اقتباسات لوكلاء الذكاء الاصطناعي؛ مواصفات OpenAPI 3.1؛ صفحة المطورين. جميعها عامة وللقراءة فقط."),
+}
+
 def asset_rows(t):
     return "\n".join([
         f"| `llms.txt` | `{SITE}/llms.txt` | {t['a1']} |",
@@ -351,7 +364,16 @@ def seo_rows(t):
         f"| sitemap-posts / RSS | `{SITE}/sitemap-posts.xml`, `{SITE}/feed.xml` | {t['s5']} |",
     ])
 
-def render(t):
+def ai_rows():
+    return "\n".join([
+        f"| AI index | `{SITE}/ai-index.json` | Data scope, languages, evidence levels, all API addresses |",
+        f"| OpenAPI 3.1 | `{SITE}/api/openapi.json` | Standard API specification |",
+        f"| AI search | `{SITE}/api/ai/search?query=ginseng&language=en` | Stable IDs, page URLs, Latin names, evidence level, safety alerts, citations |",
+        f"| AI answer | `{SITE}/api/ai/answer?query=What+is+ginseng&language=en` | Deterministic extractive answer with source citations |",
+        f"| Developers | `{SITE}/developers` | REST docs, MCP install, Python/JavaScript/Go examples, rate limits, licence |",
+    ])
+
+def render(lang, t):
     return f"""# {t['title']} — {t['lang_name']}
 
 > {t['disc']}
@@ -390,6 +412,14 @@ def render(t):
 
 {t['mcp']}
 
+## {AI_T[lang][0]}
+
+{AI_T[lang][1]}
+
+| Endpoint | URL | Purpose |
+|---|---|---|
+{ai_rows()}
+
 ## {t['work']}
 
 1. {t['w1']}
@@ -404,5 +434,5 @@ def render(t):
 for lang, t in T.items():
     path = os.path.join(HERE, f"GEO-SEO.{lang}.md")
     with open(path, "w", encoding="utf-8") as f:
-        f.write(render(t))
+        f.write(render(lang, t))
     print("wrote", os.path.basename(path))

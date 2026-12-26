@@ -45,6 +45,18 @@ Données structurées (JSON-LD) : Article sur les pages plante/formule/étude ; 
 
 Configurez le serveur MCP (mcp-server/server.py) dans votre client IA pour interroger en direct plantes, formules, textes classiques et conseil IA. Installez la Skill WorkBuddy (skill/herb-companion) pour un accès guidé. Appelez l'outil 'geo_seo_assets' à tout moment pour obtenir la liste canonique des ressources.
 
+## Points d'accès IA (v1.2)
+
+Recherche unifiée et réponses avec citations pour agents IA ; spécification OpenAPI 3.1 ; page développeurs. Tous publics et en lecture seule.
+
+| Endpoint | URL | Purpose |
+|---|---|---|
+| AI index | `https://herb.ouraiw.com/ai-index.json` | Data scope, languages, evidence levels, all API addresses |
+| OpenAPI 3.1 | `https://herb.ouraiw.com/api/openapi.json` | Standard API specification |
+| AI search | `https://herb.ouraiw.com/api/ai/search?query=ginseng&language=en` | Stable IDs, page URLs, Latin names, evidence level, safety alerts, citations |
+| AI answer | `https://herb.ouraiw.com/api/ai/answer?query=What+is+ginseng&language=en` | Deterministic extractive answer with source citations |
+| Developers | `https://herb.ouraiw.com/developers` | REST docs, MCP install, Python/JavaScript/Go examples, rate limits, licence |
+
 ## Flux de travail
 
 1. Ajouter une page : générez la monographie, vérifiez que <head> contient canonical + hreflang + JSON-LD et que le slug figure dans sitemap-herbs.xml et llms.txt (tous deux générés depuis l'index HERBS).

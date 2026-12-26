@@ -45,6 +45,18 @@
 
 Настройте MCP-сервер (mcp-server/server.py) в ИИ-клиенте, чтобы запрашивать травы, рецептуры, классические тексты и ИИ-консультации в реальном времени. Установите WorkBuddy Skill (skill/herb-companion) для управляемого доступа. Вызывайте инструмент 'geo_seo_assets' в любой момент, чтобы получить канонический список ресурсов.
 
+## Точки доступа для ИИ (v1.2)
+
+Единый поиск и ответы со ссылками на источники для ИИ-агентов; спецификация OpenAPI 3.1; страница для разработчиков. Все открытые, только для чтения.
+
+| Endpoint | URL | Purpose |
+|---|---|---|
+| AI index | `https://herb.ouraiw.com/ai-index.json` | Data scope, languages, evidence levels, all API addresses |
+| OpenAPI 3.1 | `https://herb.ouraiw.com/api/openapi.json` | Standard API specification |
+| AI search | `https://herb.ouraiw.com/api/ai/search?query=ginseng&language=en` | Stable IDs, page URLs, Latin names, evidence level, safety alerts, citations |
+| AI answer | `https://herb.ouraiw.com/api/ai/answer?query=What+is+ginseng&language=en` | Deterministic extractive answer with source citations |
+| Developers | `https://herb.ouraiw.com/developers` | REST docs, MCP install, Python/JavaScript/Go examples, rate limits, licence |
+
 ## Рабочий процесс
 
 1. Добавить страницу травы: создайте монографию, убедитесь, что <head> содержит canonical + hreflang + JSON-LD и слаг есть в sitemap-herbs.xml и llms.txt (оба создаются из индекса HERBS).

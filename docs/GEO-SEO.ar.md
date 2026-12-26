@@ -45,6 +45,18 @@
 
 اضبط خادم MCP (mcp-server/server.py) في عميل الذكاء الاصطناعي للاستعلام المباشر عن الأعشاب والوصفات والنصوص الكلاسيكية والاستشارة. ثبّت مهارة WorkBuddy (skill/herb-companion) للوصول الموجّه. استدعِ أداة 'geo_seo_assets' في أي وقت للحصول على القائمة المعتمدة للأصول.
 
+## نقاط وصول الذكاء الاصطناعي (v1.2)
+
+بحث موحّد وإجابات مع اقتباسات لوكلاء الذكاء الاصطناعي؛ مواصفات OpenAPI 3.1؛ صفحة المطورين. جميعها عامة وللقراءة فقط.
+
+| Endpoint | URL | Purpose |
+|---|---|---|
+| AI index | `https://herb.ouraiw.com/ai-index.json` | Data scope, languages, evidence levels, all API addresses |
+| OpenAPI 3.1 | `https://herb.ouraiw.com/api/openapi.json` | Standard API specification |
+| AI search | `https://herb.ouraiw.com/api/ai/search?query=ginseng&language=en` | Stable IDs, page URLs, Latin names, evidence level, safety alerts, citations |
+| AI answer | `https://herb.ouraiw.com/api/ai/answer?query=What+is+ginseng&language=en` | Deterministic extractive answer with source citations |
+| Developers | `https://herb.ouraiw.com/developers` | REST docs, MCP install, Python/JavaScript/Go examples, rate limits, licence |
+
 ## سير العمل
 
 1. إضافة صفحة عشبة: أنشئ المرجع، وتأكد من أن <head> يحتوي على canonical + hreflang + JSON-LD، وأن المعرّف (slug) موجود في sitemap-herbs.xml و llms.txt (كلاهما مُولَّد من فهرس HERBS).

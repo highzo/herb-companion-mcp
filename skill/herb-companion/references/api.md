@@ -39,6 +39,25 @@ Params: `q, limit` (1–8). Returns `{"query,count,items:[{book,chapter,name,tex
 Body: `{"lang":"en","messages":[{"role":"user","content":"..."}],"stream":false}`.
 Returns `{"reply":"...","refs":[...]}`. Anonymous limit 30/hour/IP. Educational only.
 
+### GET /api/ai/search
+Params: `query` (required), `language` (default en), `types` (comma list: `herbs,formulas,patents,classics,knowledge,research`; default `herbs,formulas,research`), `include_sources` (default true), `limit` (≤30, default 12).
+Returns `{"query","language","types","count","results":[{id,type,name_zh,name_en,latin,pinyin,tradition,url,evidence,evidence_label,snippet,safety,updated_at,source}],"data_scope","disclaimer"}`.
+Every result carries a stable knowledge ID (`herb:<slug>`, `formula:<slug>`, `patent:<slug>`, `research:<slug>`,
+`knowledge:<slug>`) and the exact page URL so AI can cite primary entries. `safety` is a deterministic rule
+(`tier`: banned|toxic, note) or null. Anonymous limit 60/hour/IP.
+
+### GET /api/ai/answer
+Params: `query` (required), `language` (default en).
+Returns `{"query","language","found","answer","citations":[{id,title,name_zh,name_en,latin,evidence,url}],"safety_notices","disclaimer"}`.
+Deterministic extractive answer — no LLM, no hallucination. Anonymous limit 60/hour/IP.
+
+### GET /ai-index.json · GET /api/openapi.json
+Machine-readable index of data scope, languages and API endpoints; standard OpenAPI 3.1 spec.
+
+### Data scope
+`/api/diag` → `data.herbs` = 1,817 total (1,455 TCM + 362 across Ayurveda/European/Kampo/Korean/Miao/folk);
+formulary = 2,708 (1,250 classical formulas + 1,458 patent medicines).
+
 ### GET /api/knowledge , /api/knowledge/{slug}
 List / full explainer on TCM theory, diagnosis, formulas, safety.
 

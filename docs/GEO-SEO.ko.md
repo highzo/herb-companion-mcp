@@ -45,6 +45,18 @@ hreflang로 10개 언어 지원: en, zh-CN, zh-TW, ja, ko, es, fr, de, ru, ar. �
 
 AI 클라이언트에 MCP 서버(mcp-server/server.py)를 설정하면 허브, 처방, 고전, AI 상담을 실시간 조회할 수 있습니다. WorkBuddy Skill(skill/herb-companion)으로 안내형 접근을. 'geo_seo_assets' 도구로 언제든权威 자산 목록을 받으세요.
 
+## AI 액세스 엔드포인트(v1.2)
+
+AI 에이전트를 위한 통합 검색 및 출처 인용 답변 API, 표준 OpenAPI 3.1 스펙, 개발자 페이지. 모두 공개·읽기 전용입니다.
+
+| Endpoint | URL | Purpose |
+|---|---|---|
+| AI index | `https://herb.ouraiw.com/ai-index.json` | Data scope, languages, evidence levels, all API addresses |
+| OpenAPI 3.1 | `https://herb.ouraiw.com/api/openapi.json` | Standard API specification |
+| AI search | `https://herb.ouraiw.com/api/ai/search?query=ginseng&language=en` | Stable IDs, page URLs, Latin names, evidence level, safety alerts, citations |
+| AI answer | `https://herb.ouraiw.com/api/ai/answer?query=What+is+ginseng&language=en` | Deterministic extractive answer with source citations |
+| Developers | `https://herb.ouraiw.com/developers` | REST docs, MCP install, Python/JavaScript/Go examples, rate limits, licence |
+
 ## 워크플로
 
 1. 새 허브 페이지 추가: 모노그래프를 생성하고 <head>에 canonical + hreflang + JSON-LD가 있는지, slug가 sitemap-herbs.xml과 llms.txt(둘 다 HERBS 색인에서 생성)에 있는지 확인.

@@ -45,6 +45,18 @@
 
 在 AI 客戶端設定 MCP 服務（mcp-server/server.py），即可即時查詢本草、方劑、典籍與 AI 諮詢。安裝 WorkBuddy Skill（skill/herb-companion）獲得引導式存取。隨時呼叫 'geo_seo_assets' 工具取得權威資產清單。
 
+## AI 接入端點（v1.2）
+
+面向 AI 智慧體的統一檢索與帶引用回答介面、標準 OpenAPI 3.1 描述、開發者入口頁。全部公開唯讀。
+
+| Endpoint | URL | Purpose |
+|---|---|---|
+| AI index | `https://herb.ouraiw.com/ai-index.json` | Data scope, languages, evidence levels, all API addresses |
+| OpenAPI 3.1 | `https://herb.ouraiw.com/api/openapi.json` | Standard API specification |
+| AI search | `https://herb.ouraiw.com/api/ai/search?query=ginseng&language=en` | Stable IDs, page URLs, Latin names, evidence level, safety alerts, citations |
+| AI answer | `https://herb.ouraiw.com/api/ai/answer?query=What+is+ginseng&language=en` | Deterministic extractive answer with source citations |
+| Developers | `https://herb.ouraiw.com/developers` | REST docs, MCP install, Python/JavaScript/Go examples, rate limits, licence |
+
 ## 操作流程
 
 1. 新增藥頁：產生專著，確認 <head> 含 canonical + hreflang + JSON-LD，且 slug 出現在 sitemap-herbs.xml 與 llms.txt（均由 HERBS 索引產生）。

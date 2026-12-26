@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: MCP protocol + live tool tests (stdlib only)
+        run: python -m unittest discover -s tests -v
+      - name: Validate live AI endpoints
+        run: |
+          python - <<'PY'
+          import json, urllib.request
+          base = "https://herb.ouraiw.com"
+          for path in ("/ai-index.json", "/api/openapi.json", "/api/ai/search?query=ginseng&language=en&limit=3"):
+              with urllib.request.urlopen(base + path, timeout=30) as r:
+                  assert r.status == 200, (path, r.status)
+                  json.loads(r.read().decode("utf-8"))
+              print("ok", path)
+          PY

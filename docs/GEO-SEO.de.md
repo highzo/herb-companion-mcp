@@ -45,6 +45,18 @@ Strukturierte Daten (JSON-LD): Article auf Kraut-/Rezeptur-/Studienseiten; Drug 
 
 Konfigurieren Sie den MCP-Server (mcp-server/server.py) in Ihrem KI-Client, um Kräuter, Rezepturen, Klassiker und KI-Beratung live abzufragen. Installieren Sie den WorkBuddy-Skill (skill/herb-companion) für geführten Zugriff. Rufen Sie jederzeit das Tool 'geo_seo_assets' auf, um die kanonische Ressourcenliste zu erhalten.
 
+## KI-Zugriffsendpunkte (v1.2)
+
+Einheitliche Suche und Antworten mit Quellenangaben für KI-Agenten; OpenAPI-3.1-Spezifikation; Entwicklerseite. Alle öffentlich und schreibgeschützt.
+
+| Endpoint | URL | Purpose |
+|---|---|---|
+| AI index | `https://herb.ouraiw.com/ai-index.json` | Data scope, languages, evidence levels, all API addresses |
+| OpenAPI 3.1 | `https://herb.ouraiw.com/api/openapi.json` | Standard API specification |
+| AI search | `https://herb.ouraiw.com/api/ai/search?query=ginseng&language=en` | Stable IDs, page URLs, Latin names, evidence level, safety alerts, citations |
+| AI answer | `https://herb.ouraiw.com/api/ai/answer?query=What+is+ginseng&language=en` | Deterministic extractive answer with source citations |
+| Developers | `https://herb.ouraiw.com/developers` | REST docs, MCP install, Python/JavaScript/Go examples, rate limits, licence |
+
 ## Arbeitsablauf
 
 1. Neue Krautseite: Monografie erzeugen, sicherstellen, dass <head> canonical + hreflang + JSON-LD enthält und der Slug in sitemap-herbs.xml und llms.txt erscheint (beide aus dem HERBS-Index erzeugt).

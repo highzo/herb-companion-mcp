@@ -1,8 +1,8 @@
 ---
 name: herb-companion
-description: Access the Herb Companion (本草知音) public knowledge base — 1,817 herb monographs across 7 medicine traditions (TCM, Ayurveda, European, Kampo, Korean, Miao, folk remedies), 1,250 classical formulas and patent medicines, a public-domain classical-text search, and an AI herbalist with source citations. Also provides GEO/SEO asset guidance for AI crawlers and search engines. Use when the user asks about a herb (properties, dosage, indications, safety), a formula, a TCM pattern or symptom, classical text passages, or how to make herb/medical content discoverable to AI and search engines. All content is educational, never medical advice.
+description: Access the Herb Companion (本草知音) public knowledge base — 1,817 herb monographs across 7 medicine traditions (TCM, Ayurveda, European, Kampo, Korean, Miao, folk remedies), 2,708 formulas and patent medicines (1,250 classical formulas + 1,458 patent medicines), a public-domain classical-text search, an AI herbalist with source citations, and a unified AI search/answer API with citations. Also provides GEO/SEO asset guidance for AI crawlers and search engines. Use when the user asks about a herb (properties, dosage, indications, safety), a formula, a TCM pattern or symptom, classical text passages, or how to make herb/medical content discoverable to AI and search engines. All content is educational, never medical advice.
 agent_created: true
-version: 1.0.0
+version: 1.1.0
 ---
 
 # Herb Companion / 本草知音

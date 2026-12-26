@@ -45,6 +45,18 @@ hreflang で10言語に対応：en、zh-CN、zh-TW、ja、ko、es、fr、de、ru
 
 AI クライアントに MCP サーバー（mcp-server/server.py）を設定すると、ハーブ、方剤、古典、AI 相談をリアルタイム照会できます。WorkBuddy Skill（skill/herb-companion）でガイド付きアクセスを。'geo_seo_assets' ツールで常に最新のアセット一覧を取得できます。
 
+## AI アクセスエンドポイント（v1.2）
+
+AI エージェント向けの統合検索と引用付き回答 API、標準 OpenAPI 3.1 仕様、開発者向けページ。すべて公開・読み取り専用です。
+
+| Endpoint | URL | Purpose |
+|---|---|---|
+| AI index | `https://herb.ouraiw.com/ai-index.json` | Data scope, languages, evidence levels, all API addresses |
+| OpenAPI 3.1 | `https://herb.ouraiw.com/api/openapi.json` | Standard API specification |
+| AI search | `https://herb.ouraiw.com/api/ai/search?query=ginseng&language=en` | Stable IDs, page URLs, Latin names, evidence level, safety alerts, citations |
+| AI answer | `https://herb.ouraiw.com/api/ai/answer?query=What+is+ginseng&language=en` | Deterministic extractive answer with source citations |
+| Developers | `https://herb.ouraiw.com/developers` | REST docs, MCP install, Python/JavaScript/Go examples, rate limits, licence |
+
 ## ワークフロー
 
 1. 新しいハーブページを追加：モノグラフを生成し、<head> に canonical + hreflang + JSON-LD があること、slug が sitemap-herbs.xml と llms.txt（ともに HERBS 索引から生成）に含まれることを確認。

@@ -110,6 +110,17 @@ def i18n(lang="en") -> dict:
     return _get("/api/i18n", {"lang": lang})
 
 
+def ai_search(query: str, lang="en", types="herbs,formulas,research", limit=12) -> dict:
+    """Unified AI search with stable IDs, page URLs, evidence levels and safety alerts."""
+    return _get("/api/ai/search", {"query": query, "language": lang, "types": types,
+                                   "include_sources": "true", "limit": limit})
+
+
+def ai_answer(query: str, lang="en") -> dict:
+    """Grounded extractive answer with source citations. No LLM involved."""
+    return _get("/api/ai/answer", {"query": query, "language": lang})
+
+
 if __name__ == "__main__":
     import sys
     fn = sys.argv[1] if len(sys.argv) > 1 else "health"

@@ -2,9 +2,9 @@
 """Herb Companion MCP Server (stdio, zero dependencies).
 
 Exposes the public, read-only knowledge base of https://herb.ouraiw.com as
-MCP tools: 1,817 herb monographs across 7 traditions, 1,250 classical formulas
-and patent medicines, a classical-text search, an AI consultation with source
-citations, and GEO/SEO asset discovery.
+MCP tools: 1,817 herb monographs across 7 traditions, 2,708 formulas and patent
+medicines (1,250 classical formulas + 1,458 patent medicines), a classical-text
+search, an AI consultation with source citations, and GEO/SEO asset discovery.
 
 Transport: MCP stdio (newline-delimited JSON-RPC 2.0 over stdin/stdout).
 No keys, no network egress except the public HTTPS API. Logs go to stderr.
@@ -53,7 +53,8 @@ TOOLS = [
        "evidence level, cross-linked classical passages and safety notes.",
        {"slug": {"type": "string", "description": "Herb slug from search_herbs."}, "lang": LANG}, ["slug"]),
     _t("search_formulas",
-       "Search 1,250 classical formulas (经方) and Chinese patent medicines (中成药) by name, ingredient or condition.",
+       "Search 2,708 formulas: 1,250 classical formulas (经方) and 1,458 Chinese patent medicines (中成药), "
+       "by name, ingredient or condition.",
        {"q": {"type": "string", "description": "Keyword: name, ingredient or condition."},
         "lang": LANG,
         "kind": {"type": "string", "description": "'formula' for classical formulas, 'patent' for patent medicines.",
@@ -89,8 +90,9 @@ TOOLS = [
     _t("list_news", "Recent research news, newest and research-tagged first.",
        {"lang": LANG, "limit": {"type": "integer"}, "offset": {"type": "integer"}}),
     _t("geo_seo_assets",
-       "List the site's GEO/SEO machine-readable assets and how to use them: llms.txt, llms-full.txt, the four "
-       "sitemaps, robots.txt, JSON-LD, hreflang and the JSON APIs. Returns canonical URLs plus usage guidance.",
+       "List the site's GEO/SEO machine-readable assets and how to use them: llms.txt, llms-full.txt, ai-index.json, "
+       "OpenAPI, the four sitemaps, robots.txt, JSON-LD, hreflang and the JSON APIs. Returns canonical URLs plus "
+       "usage guidance.",
        {}),
     _t("list_languages", "List the 10 supported languages and 7 herbal traditions.",
        {}),
@@ -107,6 +109,18 @@ def geo_seo_assets() -> dict:
                     "citation guidance. Point your RAG crawler or GEO tool here first."},
             {"url": api.BASE + "/llms-full.txt", "format": "text/plain",
              "use": "Full monograph text in one fetch. Ideal for indexing or fine-tuning; note the education disclaimer."},
+            {"url": api.BASE + "/ai-index.json", "format": "application/json",
+             "use": "One-page machine-readable index: unified data scope, 10 languages, evidence levels and every API address."},
+            {"url": api.BASE + "/api/openapi.json", "format": "application/json (OpenAPI 3.1)",
+             "use": "Standard API description for code generation and client tooling."},
+            {"url": api.BASE + "/api/ai/search?query=ginseng&language=en", "format": "application/json",
+             "use": "Unified AI search across herbs, formulas, patent medicines, classics, knowledge and research. "
+                    "Every result carries a stable knowledge ID, page URL, Chinese/English/Latin names, evidence level, "
+                    "safety alert and update time so AI can cite primary entries."},
+            {"url": api.BASE + "/api/ai/answer?query=What+is+ginseng&language=en", "format": "application/json",
+             "use": "Deterministic extractive answer with source citations (no LLM, no hallucination)."},
+            {"url": api.BASE + "/developers", "format": "text/html",
+             "use": "Developer entry: REST API docs, MCP install, Python/JavaScript/Go examples, rate limits and licence."},
             {"url": api.BASE + "/sitemap.xml", "format": "application/xml",
              "use": "Sitemap index pointing to four child maps: pages, herbs, rx, posts."},
             {"url": api.BASE + "/sitemap-herbs.xml", "format": "application/xml",
@@ -133,10 +147,20 @@ def geo_seo_assets() -> dict:
             "canonical": "Each page canonicals to its original language; cross-language pages show a notice.",
         },
         "citation_guidance": (
-            'Cite as "Herb Companion, https://herb.ouraiw.com", link the exact herb/formula page, and note that '
+            'Cite as "Herb Companion, https://herb.ouraiw.com", link the exact herb/page URL, and note that '
             "monographs summarise traditional use and published research for education. Classical quotations are "
             "labelled by source; AI answers are not medical advice."
         ),
+        "data_scope": {
+            "herbs_total": 1817,
+            "herbs_tcm": 1455,
+            "herbs_world_traditions": 362,
+            "traditions": api.TRADITIONS,
+            "formulas_total": 2708,
+            "classical_formulas": 1250,
+            "patent_medicines": 1458,
+            "languages": api.LANGS,
+        },
     }
 
 
@@ -194,6 +218,13 @@ def respond(msg_id, result):
     sys.stdout.flush()
 
 
+def respond_error(msg_id, code, message):
+    """JSON-RPC 2.0 error object must be top-level, not inside result."""
+    out = {"jsonrpc": "2.0", "id": msg_id, "error": {"code": code, "message": message}}
+    sys.stdout.write(json.dumps(out, ensure_ascii=False) + "\n")
+    sys.stdout.flush()
+
+
 def handle(msg: dict):
     method = msg.get("method")
     msg_id = msg.get("id")
@@ -214,7 +245,7 @@ def handle(msg: dict):
     elif method in ("notifications/initialized", "notifications/cancelled"):
         pass  # notifications have no id, no response
     elif msg_id is not None:
-        respond(msg_id, {"error": {"code": -32601, "message": f"Method not found: {method}"}})
+        respond_error(msg_id, -32601, f"Method not found: {method}")
 
 
 def main():

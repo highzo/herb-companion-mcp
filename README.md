@@ -13,15 +13,47 @@
 | **MCP Server** | `mcp-server/` | 零依赖（纯 Python 标准库）、stdio 传输，13 个工具，直连线上公开 API |
 | **WorkBuddy Skill** | `skill/herb-companion/` | 引导式访问 + 安全红线 + GEO/SEO 工作流；已通过 skill-creator 校验 |
 | **多语言 GEO/SEO 文档** | `docs/GEO-SEO.<lang>.md` | 10 语种：en / zh-CN / zh-TW / ja / ko / es / fr / de / ru / ar |
+| **自动化测试** | `tests/test_mcp.py` | 协议握手 / 13 工具 / 对线上逐个 tools/call（纯标准库 unittest） |
 | **示例配置** | `examples/` | MCP 客户端接入示例 |
 
-### Knowledge base / 知识库规模
+### Knowledge base / 知识库规模（全站统一口径）
 
-- **1,817 味本草专著**，覆盖 7 大体系：中医、阿育吠陀、欧洲草药、汉方、韩医、苗医、民间土方
-- **1,250 首方药**：经方（含原方条文与剂量折算）+ 中成药（《中国药典》成方制剂）
+- **1,817 味本草专著**，覆盖 7 大体系：中医 1,455 + 阿育吠陀 / 欧洲草药 / 汉方 / 韩医 / 苗医 / 民间土方 362
+- **2,708 条方药**：1,250 首经典经方（含原方条文与剂量折算）+ 1,458 种中成药（《中国药典》成方制剂）
 - **公版典籍检索**：本草纲目、伤寒论、金匮要略、神农本草经 + 标注的现代讲解
 - **AI 咨询**：带典籍引用，匿名限流 30 次/小时
 - **研究案例库**：可核查来源 + 安全边界
+
+> 口径说明：`/api/diag` 的 `data.herbs` 是 1,817（七大体系总数）；其中中医为 1,455。
+> 方药 2,708 = 1,250 + 1,458。首页、llms.txt、ai-index.json 与本仓库统一使用这组数字。
+
+## AI access endpoints / AI 接入端点（线上）
+
+| 端点 | 格式 | 说明 |
+|---|---|---|
+| `/llms.txt` · `/llms-full.txt` | text | 站点导航 / 全量专著一次抓取 |
+| `/ai-index.json` | JSON | 数据口径、10 语言、证据等级、全部 API 地址总索引 |
+| `/api/openapi.json` | OpenAPI 3.1 | 标准接口描述，可生成客户端 |
+| `/api/ai/search` | JSON | 统一检索：`query/language/types/include_sources/limit`，返回 `id/url/name_zh/name_en/latin/evidence/evidence_label/safety/updated_at/source` |
+| `/api/ai/answer` | JSON | 确定性抽取式回答 + `citations` + `safety_notices`（不调 LLM，零幻觉） |
+| `/developers` | HTML | 开发者入口：REST 文档、MCP 安装、Python/JS/Go 示例、限流与许可 |
+| `/api/ai/chat` | JSON | AI 咨询（带典籍引用，匿名 30 次/小时） |
+
+`/api/ai/*` 匿名限流 60 次/小时/IP，`limit` 最大 30。示例：
+
+```bash
+curl "https://herb.ouraiw.com/api/ai/search?query=ginseng&language=en&types=herbs,formulas&limit=5"
+curl "https://herb.ouraiw.com/api/ai/answer?query=What%20is%20ginseng&language=en"
+```
+
+## Tests / 自动化测试
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+- 协议层：`initialize` → `tools/list`（断言 13 个工具名与 schema）→ `ping` → 未知方法 `-32601`
+- 线上层：逐个 `tools/call` 调真实公开 API；无网络时自动 skip，不阻断离线环境
 
 ## Quick start / 快速开始
 
@@ -99,6 +131,12 @@ Model-written safety text is unreliable, so the platform uses **deterministic ru
 banned substances (附子先煎、雄黄含砷、关木通马兜铃酸、犀角禁贸替代、十八反十九畏 …). These warnings
 override any generated text. Folk remedies are labelled neutrally ("traditional use recorded in CN/US/JP/IN,
 limited evidence, not a substitute for care") — never "officially approved".
+
+## Version history / 版本记录
+
+- **1.2.0** — Added `/api/ai/search`, `/api/ai/answer`, `/ai-index.json`, `/api/openapi.json`, `/developers` on the live site; unified the data scope (1,817 herbs = 1,455 TCM + 362 world traditions; 2,708 formulas/patents = 1,250 + 1,458) across README, llms.txt and MCP tool descriptions; added automated MCP tests; `geo_seo_assets` now lists the AI endpoints.
+- **1.1.0** — World herbal traditions (Ayurveda / European / Kampo / Korean / Miao / folk), 13 MCP tools, 10-language GEO/SEO docs.
+- **1.0.0** — Initial herb monographs, classical formulary, patent medicines, llms.txt & MCP Server.
 
 ## License / 许可
 
